@@ -1,0 +1,30 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: CRM
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: roua.mattoussi@ensi-uma.tn
+    password: bmxu uake ruzk kdmp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  datasource:
+    url: jdbc:mysql://localhost:3306/miniprojet
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+      database: postgresql
+      database-platform: org.hibernate.dialect.PostgreSQLDialect
