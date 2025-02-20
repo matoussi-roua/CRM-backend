@@ -11,7 +11,6 @@ public record UserEntityDTO (
         String firstName,
         String lastName,
         String email,
-        String address,
         String phoneNumber,
         Date creationDate,
         boolean isEnabled,

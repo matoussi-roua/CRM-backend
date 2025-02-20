@@ -14,7 +14,6 @@ public class UserEntityDTOMapper  implements Function<UserEntity, UserEntityDTO>
                 userEntity.getFirstName(),
                 userEntity.getLastName(),
                 userEntity.getEmail(),
-                userEntity.getAddress(),
                 userEntity.getPhoneNumber(),
                 userEntity.getCreatingDate(),
                 userEntity.isEnabled(),

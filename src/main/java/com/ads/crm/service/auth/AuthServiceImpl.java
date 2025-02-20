@@ -75,7 +75,6 @@ public class AuthServiceImpl  implements  AuthService{
         user.setFirstName(registerDto.getFirstName());
         user.setLastName(registerDto.getLastName());
         user.setEmail(registerDto.getEmail().toLowerCase());
-        user.setAddress(registerDto.getAddress());
         user.setPhoneNumber(registerDto.getPhoneNumber());
         user.setCreatingDate(new Date());
         user.setPassword(passwordEncoder.encode(registerDto.getPassword()));

@@ -35,9 +35,6 @@ public class UserEntity implements UserDetails {
     @Column(name ="first_name", nullable = false)
     private String firstName;
 
-    @Column(name = "address", nullable = false)
-    private String address;
-
     @Column(name = "email" , unique = true , nullable = false)
     private String email;
 

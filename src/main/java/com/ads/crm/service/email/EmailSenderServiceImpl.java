@@ -55,7 +55,7 @@ public class EmailSenderServiceImpl  implements  EmailSenderService{
                 "            <p>If you did not sign up for this service, please ignore this email.</p>\n" +
                 "        </div>\n" +
                 "        <div style=\"text-align: center; padding-top: 20px;\">\n" +
-                "            <p>Best regards,<br>Ruspina</p>\n" +
+                "            <p>Best regards,<br>ADS</p>\n" +
                 "        </div>\n" +
                 "    </div>\n" +
                 "</div>";
@@ -69,7 +69,7 @@ public class EmailSenderServiceImpl  implements  EmailSenderService{
                 "            <h2>Contact Message</h2>\n" +
                 "        </div>\n" +
                 "        <div style=\"padding: 20px;\">\n" +
-                "            <p>Dear Rusbina,</p>\n" +
+                "            <p>Dear ADS,</p>\n" +
                 "            <p>You have received a new message from [ " + senderEmail +" ]:</p>\n" +
                 "            <blockquote style=\"background-color: #f0f0f0; padding: 10px; border-left: 5px solid #007bff;\">\n" +
                 "                  "+ message +"  \n" +

@@ -13,8 +13,7 @@ public class RegisterDTO {
 
     @Email
     private String email;
-    @NotBlank
-    private String address;
+
     @NotBlank
     private String phoneNumber;
     @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,}$",
@@ -22,11 +21,10 @@ public class RegisterDTO {
                     "one lowercase letter, one digit, and one special character.")
     private String password;
 
-    public RegisterDTO(String fistName, String lastName, String email , String address, String phoneNumber  , String password) {
-        this.firstName = fistName;
+    public RegisterDTO(String firstName, String lastName, String email , String address, String phoneNumber  , String password) {
+        this.firstName = firstName;
         this.lastName  = lastName;
         this.email = email;
-        this.address = address;
         this.phoneNumber = phoneNumber;
         this.password = password;
     }
@@ -43,9 +41,6 @@ public class RegisterDTO {
         return email;
     }
 
-    public String getAddress() {
-        return address;
-    }
 
     public String getPhoneNumber() {
         return phoneNumber;

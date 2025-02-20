@@ -21,7 +21,6 @@ public interface UserEntityRepository extends JpaRepository<UserEntity,Integer> 
 
     @Query("SELECT U FROM UserEntity U " +
             "WHERE (COALESCE(:fullName, U.firstName) IS NULL OR LOWER(U.firstName) LIKE CONCAT('%', LOWER(:firstName), '%')) " +
-            "AND (COALESCE(:address, U.address) IS NULL OR LOWER(U.address) LIKE CONCAT('%', LOWER(:address), '%')) " +
             "AND (COALESCE(:lastName, U.lastName) IS NULL OR LOWER(U.lastName) LIKE CONCAT('%', LOWER(:lastName), '%')) " +
             "AND (COALESCE(:email, U.email) IS NULL OR LOWER(U.email) LIKE CONCAT('%', LOWER(:email), '%')) " +
             "AND (COALESCE(:phoneNumber, U.phoneNumber) IS NULL OR LOWER(U.phoneNumber) LIKE CONCAT('%', LOWER(:phoneNumber), '%')) " +
@@ -29,7 +28,6 @@ public interface UserEntityRepository extends JpaRepository<UserEntity,Integer> 
     List<UserEntity> searchUsers(
             @Param("firstName") String firstName,
             @Param("lastName") String lastName,
-            @Param("address") String address,
             @Param("email") String email,
             @Param("phoneNumber") String phoneNumber
     );
