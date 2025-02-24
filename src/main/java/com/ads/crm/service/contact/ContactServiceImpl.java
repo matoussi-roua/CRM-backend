@@ -180,4 +180,9 @@ public class ContactServiceImpl implements ContactService {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Contact not found");
         }
     }
+
+    @Override
+    public ContactDto getContactByEmail(String email) {
+        return contactDtoMapper.apply(contactRepository.fetchByEmail(email).orElseThrow(() -> new IllegalStateException("Contact not found")));
+    }
 }

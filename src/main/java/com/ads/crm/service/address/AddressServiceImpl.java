@@ -37,4 +37,5 @@ public class AddressServiceImpl implements AddressService{
     private Address fetchAddress(AddressDto addressDto) {
         return addressRepository.fetchAddress(addressDto.address(), addressDto.city(), addressDto.state(), addressDto.country(), addressDto.zipCode()).orElse(null);
     }
+
 }

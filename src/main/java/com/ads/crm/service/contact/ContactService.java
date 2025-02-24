@@ -25,4 +25,5 @@ public interface ContactService {
 
     ResponseEntity<String> deleteContactByEmail(String email);
 
+    ContactDto getContactByEmail(String email);
 }
