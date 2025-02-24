@@ -30,7 +30,5 @@ public class Address {
     @Column(name = "zip_code")
     private String zipCode;
 
-    @OneToMany(mappedBy = "addressContact")
-    private List<Contact> contactsByAddress;
 
 }
