@@ -1,18 +1,23 @@
 package com.ads.crm.service.address;
 
 import com.ads.crm.dto.address.AddressDto;
+import com.ads.crm.dto.address.AddressDtoMapper;
 import com.ads.crm.model.address.Address;
 import com.ads.crm.repository.AddressRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 
 @Service
 public class AddressServiceImpl implements AddressService{
 
     private final AddressRepository addressRepository;
+    private final AddressDtoMapper addressDtoMapper;
 
-    public AddressServiceImpl(AddressRepository addressRepository) {
+    public AddressServiceImpl(AddressRepository addressRepository, AddressDtoMapper addressDtoMapper) {
         this.addressRepository = addressRepository;
+        this.addressDtoMapper = addressDtoMapper;
     }
 
     @Override
@@ -33,9 +38,12 @@ public class AddressServiceImpl implements AddressService{
         return fetchAddress(address);
     }
 
+    @Override
+    public List<AddressDto> getAllAddress() {
+        return addressRepository.findAll().stream().map(addressDtoMapper::apply).toList();
+    }
 
     private Address fetchAddress(AddressDto addressDto) {
         return addressRepository.fetchAddress(addressDto.address(), addressDto.city(), addressDto.state(), addressDto.country(), addressDto.zipCode()).orElse(null);
     }
-
 }
