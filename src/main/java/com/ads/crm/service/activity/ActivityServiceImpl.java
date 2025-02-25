@@ -37,6 +37,13 @@ public class ActivityServiceImpl implements ActivityService {
 
     @Override
     public ActivityDto createActivity(ActivityDto activityDto) {
+        log.info("Attempting to look for participants");
+        // Fetch contacts based on the provided emails
+        List<Contact> participants = activityDto.participantEmails().stream()
+                .map(contactService::fetchContactByEmail) // Fetch each contact by email
+                .filter(Objects::nonNull) // Ensure only existing contacts are added
+                .toList();
+
         log.info("Attempting to create activity");
         Activity activity = Activity.builder()
                 .date(activityDto.date())
@@ -44,9 +51,19 @@ public class ActivityServiceImpl implements ActivityService {
                 .subject(activityDto.subject())
                 .note(activityDto.note())
                 .documents(activityDto.documents())
+                .participants(participants)
                 .build();
-        return activityDtoMapper.apply(activityRepository.save(activity));
-    }
+
+        Activity savedActivity= activityRepository.save(activity);
+        log.info("Created activity with id {}", activity.getId());
+
+        // Update each contact's activity list (if necessary)
+        participants.forEach(contact -> {
+            contact.getActivitiesToAttend().add(savedActivity);
+            contactService.saveContact(contact);
+        });
+
+        return activityDtoMapper.apply(savedActivity);    }
 
     @Override
     public ActivityDto getActivityById(Long idActivity) {

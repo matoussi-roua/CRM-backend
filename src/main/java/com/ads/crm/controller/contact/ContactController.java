@@ -39,7 +39,7 @@ public class ContactController {
     public ResponseEntity<ContactDto> getContactByEmail(@PathVariable(name = "email") String email) {
         return ResponseEntity.ok(contactService.getContactByEmail(email));
     }
-    @PutMapping("/delete/{email}")
+    @DeleteMapping("/delete/{email}")
     public ResponseEntity<String> deleteContactByEmail(@PathVariable(name = "email") String email) {
         return contactService.deleteContactByEmail(email);
     }
