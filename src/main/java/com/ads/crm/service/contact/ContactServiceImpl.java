@@ -183,6 +183,15 @@ public class ContactServiceImpl implements ContactService {
 
     @Override
     public ContactDto getContactByEmail(String email) {
-        return contactDtoMapper.apply(contactRepository.fetchByEmail(email).orElseThrow(() -> new IllegalStateException("Contact not found")));
+        return contactDtoMapper.apply(fetchContactByEmail(email));
+    }
+    @Override
+    public Contact fetchContactByEmail(String email) {
+        return contactRepository.fetchByEmail(email).orElseThrow(() -> new IllegalStateException("Contact not found"));
+    }
+
+    @Override
+    public Contact saveContact(Contact contact) {
+        return contactRepository.save(contact);
     }
 }

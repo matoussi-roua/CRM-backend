@@ -25,10 +25,10 @@ public class ActivityController {
         return ResponseEntity.ok(activityService.getAllActivity());
     }
 
-    @GetMapping("")
-    public ResponseEntity<ActivityDto> getActivity(@RequestBody ActivityDto activityDto) {
+    @GetMapping("/{idActivity}")
+    public ResponseEntity<ActivityDto> getActivityById(@PathVariable Long idActivity) {
         log.info("getAddress");
-        return ResponseEntity.ok(activityService.getActivity(activityDto));
+        return ResponseEntity.ok(activityService.getActivityById(idActivity));
     }
 
     @PostMapping("/create")
@@ -51,16 +51,17 @@ public class ActivityController {
     }
 
     @PutMapping("/add/participants/{idActivity}")
-    public ResponseEntity<ActivityDto> addParticipantsToActivity(@PathVariable Long idActivity, @RequestBody List<Contact> participants) {
-        log.info("add Participants To Activity");
-        return ResponseEntity.ok(activityService.addParticipantsToActivity(idActivity, participants));
+    public ResponseEntity<ActivityDto> addParticipantsToActivity(@PathVariable Long idActivity, @RequestBody List<String> emails) {
+        log.info("Add Participants To Activity by Emails");
+        return ResponseEntity.ok(activityService.addParticipantsToActivity(idActivity, emails));
     }
 
 
+
     @PutMapping("/remove/participants/{idActivity}")
-    public ResponseEntity<ActivityDto> removeParticipantsFromActivity(@PathVariable Long idActivity, @RequestBody List<Contact> participants) {
+    public ResponseEntity<ActivityDto> removeParticipantsFromActivity(@PathVariable Long idActivity, @RequestBody List<String> emails) {
         log.info("remove Participants From Activity");
-        return ResponseEntity.ok(activityService.removeParticipantsFromActivity(idActivity, participants));
+        return ResponseEntity.ok(activityService.removeParticipantsFromActivity(idActivity, emails));
     }
 
     @DeleteMapping("/delete/{idActivity}")
