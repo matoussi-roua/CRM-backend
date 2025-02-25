@@ -1,6 +1,7 @@
 package com.ads.crm.dto.activity;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public record ActivityDto(
         Long id,
@@ -8,6 +9,8 @@ public record ActivityDto(
         String type,
         String subject,
         String note,
-        String documents
+        String documents,
+        List<String> participantEmails
+
 ) {
 }
