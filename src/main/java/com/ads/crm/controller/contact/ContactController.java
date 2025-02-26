@@ -1,5 +1,6 @@
 package com.ads.crm.controller.contact;
 
+import com.ads.crm.dto.activity.ActivityDto;
 import com.ads.crm.dto.contact.ContactDto;
 import com.ads.crm.service.contact.ContactService;
 import lombok.extern.slf4j.Slf4j;
@@ -58,6 +59,14 @@ public class ContactController {
         return ResponseEntity.ok(contactService.filterContacts(
                 firstName, lastName, email, phone, company, jobTitle
         ));
+    }
+    @GetMapping("/filter/{value}")
+    public ResponseEntity<List<ContactDto>> filterContactByValue(@PathVariable(name = "value") String value
+    ) {
+        log.info("Received filter parameters - value: {}", value);
+
+        return ResponseEntity.ok(contactService.filterContactByValue(value)
+        );
     }
 
 }

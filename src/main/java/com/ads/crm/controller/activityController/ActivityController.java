@@ -1,12 +1,15 @@
 package com.ads.crm.controller.activityController;
 
 import com.ads.crm.dto.activity.ActivityDto;
+import com.ads.crm.dto.contact.ContactDto;
 import com.ads.crm.model.contact.Contact;
 import com.ads.crm.service.activity.ActivityService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 
 @Slf4j
@@ -57,7 +60,6 @@ public class ActivityController {
     }
 
 
-
     @PutMapping("/remove/participants/{idActivity}")
     public ResponseEntity<ActivityDto> removeParticipantsFromActivity(@PathVariable Long idActivity, @RequestBody List<String> emails) {
         log.info("remove Participants From Activity");
@@ -70,4 +72,26 @@ public class ActivityController {
         return ResponseEntity.ok(activityService.deleteActivity(idActivity));
     }
 
+    @GetMapping("/filter")
+    public ResponseEntity<List<ActivityDto>> filterContact(
+            @RequestParam(name = "date", required = false) LocalDate date,
+            @RequestParam(name = "type", required = false) String type,
+            @RequestParam(name = "subject", required = false) String subject,
+            @RequestParam(name = "note", required = false) String note
+    ) {
+        log.info("Received filter parameters - date: {}, type: {}, subject: {}, note: {}",
+                date, type, subject, note);
+
+        return ResponseEntity.ok(activityService.filterActivity(date, type, subject, note)
+        );
+    }
+
+    @GetMapping("/filter/{value}")
+    public ResponseEntity<List<ActivityDto>> filterActivityByValue(@PathVariable(name = "value") String value
+    ) {
+        log.info("Received filter parameters - value: {}", value);
+
+        return ResponseEntity.ok(activityService.filterActivityByValue(value)
+        );
+    }
 }

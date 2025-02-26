@@ -1,5 +1,6 @@
 package com.ads.crm.repository;
 
+import com.ads.crm.model.activity.Activity;
 import com.ads.crm.model.contact.Contact;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -57,4 +58,10 @@ List<Contact> searchContacts(
     @Transactional
     @Query("DELETE  FROM Contact C WHERE C.email =:email")
     void deleteByEmail(@Param("email") final String email);
+
+    @Query(
+            "SELECT A FROM Contact A WHERE A.firstName LIKE %:value% OR A.lastName LIKE %:value% OR A.email LIKE %:value% OR A.company LIKE %:value% OR A.jobTitle LIKE %:value% OR A.phone LIKE %:value%"
+    )
+    List<Contact> searchContactsByValue(@Param("value") String value);
+
 }

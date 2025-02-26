@@ -2,16 +2,14 @@ package com.ads.crm.service.activity;
 
 import com.ads.crm.dto.activity.ActivityDto;
 import com.ads.crm.dto.activity.ActivityDtoMapper;
-import com.ads.crm.dto.address.AddressDto;
 import com.ads.crm.model.activity.Activity;
-import com.ads.crm.model.address.Address;
 import com.ads.crm.model.contact.Contact;
 import com.ads.crm.repository.ActivityRepository;
 import com.ads.crm.service.contact.ContactService;
 import lombok.extern.slf4j.Slf4j;
-import org.aspectj.weaver.ast.And;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -185,4 +183,50 @@ public class ActivityServiceImpl implements ActivityService {
     public Activity fetchActivityById(Long idActivity) {
         return activityRepository.findById(idActivity).orElseThrow(() -> new IllegalStateException("Activity not found"));
     }
+
+    @Override
+    public List<ActivityDto> filterActivity(LocalDate date, String type, String subject,
+                                            String note) {
+
+        List<Activity> activities = activityRepository.searchActivities(
+                date, type, subject, note
+        );
+
+        // Log the result of the repository call
+        log.debug("Found {} contacts from repository.", activities.size());
+
+        // Add a log for the mapping to DTOs
+        List<ActivityDto> activityDtos = activities.stream()
+                .map(activityDtoMapper::apply)
+                .collect(Collectors.toList());
+
+        log.debug("Mapped {} contacts to DTOs.", activityDtos.size());
+
+        return activityDtos;
+    }
+
+    @Override
+    public List<ActivityDto> filterActivityByValue(String value) {
+        if (value == null || value.isEmpty()) {
+            return getAllActivity();
+        }
+
+        List<Activity> activities = activityRepository.searchActivitiesByValue(
+                value
+        );
+
+        // Log the result of the repository call
+        log.debug("Found {} contacts from repository.", activities.size());
+
+        // Add a log for the mapping to DTOs
+        List<ActivityDto> activityDtos = activities.stream()
+                .map(activityDtoMapper::apply)
+                .collect(Collectors.toList());
+
+        log.debug("Mapped {} contacts to DTOs.", activityDtos.size());
+
+        return activityDtos;
+    }
+
+
 }

@@ -1,8 +1,10 @@
 package com.ads.crm.service.contact;
 
+import com.ads.crm.dto.activity.ActivityDto;
 import com.ads.crm.dto.address.AddressDtoMapper;
 import com.ads.crm.dto.contact.ContactDto;
 import com.ads.crm.dto.contact.ContactDtoMapper;
+import com.ads.crm.model.activity.Activity;
 import com.ads.crm.model.address.Address;
 import com.ads.crm.model.contact.Contact;
 import com.ads.crm.repository.AddressRepository;
@@ -185,6 +187,7 @@ public class ContactServiceImpl implements ContactService {
     public ContactDto getContactByEmail(String email) {
         return contactDtoMapper.apply(fetchContactByEmail(email));
     }
+
     @Override
     public Contact fetchContactByEmail(String email) {
         return contactRepository.fetchByEmail(email).orElseThrow(() -> new IllegalStateException("Contact not found"));
@@ -193,5 +196,29 @@ public class ContactServiceImpl implements ContactService {
     @Override
     public Contact saveContact(Contact contact) {
         return contactRepository.save(contact);
+    }
+
+
+    @Override
+    public List<ContactDto> filterContactByValue(String value) {
+        if (value == null || value.isEmpty()) {
+            return getAllContacts();
+        }
+
+        List<Contact> contacts = contactRepository.searchContactsByValue(
+                value
+        );
+
+        // Log the result of the repository call
+        log.debug("Found {} contacts from repository.", contacts.size());
+
+        // Add a log for the mapping to DTOs
+        List<ContactDto> contactDtos = contacts.stream()
+                .map(contactDtoMapper::apply)
+                .collect(Collectors.toList());
+
+        log.debug("Mapped {} contacts to DTOs.", contactDtos.size());
+
+        return contactDtos;
     }
 }

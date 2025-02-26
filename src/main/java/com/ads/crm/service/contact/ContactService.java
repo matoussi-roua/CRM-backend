@@ -1,5 +1,6 @@
 package com.ads.crm.service.contact;
 
+import com.ads.crm.dto.activity.ActivityDto;
 import com.ads.crm.dto.contact.ContactDto;
 import com.ads.crm.model.contact.Contact;
 import org.springframework.http.ResponseEntity;
@@ -30,4 +31,6 @@ public interface ContactService {
     Contact fetchContactByEmail(String email);
 
     Contact saveContact(Contact contact);
+
+    List<ContactDto> filterContactByValue(String value);
 }
