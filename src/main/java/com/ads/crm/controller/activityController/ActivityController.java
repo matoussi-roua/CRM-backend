@@ -41,7 +41,7 @@ public class ActivityController {
     }
 
     @PutMapping("/update")
-    public ResponseEntity<ActivityDto> updateActivity(@RequestBody ActivityDto activityDto) {
+    public ResponseEntity<ActivityDto> updateActivityById(@RequestBody ActivityDto activityDto) {
         log.info("updateAddress");
         return ResponseEntity.ok(activityService.updateActivity(activityDto));
 

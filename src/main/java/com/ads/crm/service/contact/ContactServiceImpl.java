@@ -1,6 +1,7 @@
 package com.ads.crm.service.contact;
 
 import com.ads.crm.dto.activity.ActivityDto;
+import com.ads.crm.dto.address.AddressDto;
 import com.ads.crm.dto.address.AddressDtoMapper;
 import com.ads.crm.dto.contact.ContactDto;
 import com.ads.crm.dto.contact.ContactDtoMapper;
@@ -153,6 +154,18 @@ public class ContactServiceImpl implements ContactService {
         updatedContact.setCompany(contact.company());
         updatedContact.setJobTitle(contact.jobTitle());
 
+        // Update contact's address
+        if (updatedContact.getAddressContact() != null && contact.addressContact() != null) {
+            Address updatedAddress = updatedContact.getAddressContact();
+            updatedAddress.setAdress(contact.addressContact().address());
+            updatedAddress.setCity(contact.addressContact().city());
+            updatedAddress.setState(contact.addressContact().state());
+            updatedAddress.setZipCode(contact.addressContact().zipCode());
+            updatedAddress.setCountry(contact.addressContact().country());
+
+            updatedContact.setAddressContact(updatedAddress);
+        }
+
         // Explicitly update contact owner, even if null
         updatedContact.setContactOwner(contactOwner);
         log.debug("Updated contact owner for {}: {}", contact.email(),
@@ -160,12 +173,12 @@ public class ContactServiceImpl implements ContactService {
 
         // Save the updated contact
         log.info("Saving updated contact with email: {}", updatedContact.getEmail());
+        addressRepository.save(updatedContact.getAddressContact()); // Ensure address persistence
         Contact savedContact = contactRepository.save(updatedContact);
 
         log.info("Successfully updated contact: {}", savedContact.getEmail());
         return contactDtoMapper.apply(savedContact);
     }
-
 
     @Override
     public List<ContactDto> getAllContacts() {
@@ -176,6 +189,8 @@ public class ContactServiceImpl implements ContactService {
     @Override
     public ResponseEntity<String> deleteContactByEmail(String email) {
         if (contactRepository.existsByEmail(email)) {
+            Contact contact = fetchContactByEmail(email);
+            contact.setAddressContact(null);
             contactRepository.deleteByEmail(email);
             return ResponseEntity.ok("Deleted successfully");
         } else {
